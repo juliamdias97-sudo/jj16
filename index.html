@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Julia & Jaqueline · 4 meses</title>
+<meta name="description" content="Um presente de 4 meses de namoro: o céu da nossa noite, nossos signos e uma carta.">
+<meta name="theme-color" content="#0a0e27">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💜</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   1. VARIÁVEIS E BASE (mobile first)
+   ========================================================= */
+:root{
+  --bg1:#0a0e27; --bg2:#1a1040;
+  --lilas:#b794f6; --rosa:#f5a9c6; --ouro:#f6d365;
+  --texto:#ece9ff; --suave:#bdb6de;
+  --vidro:rgba(255,255,255,.055); --borda:rgba(255,255,255,.12);
+  --raio:20px; --nav-h:64px;
+  --elastico:cubic-bezier(.34,1.56,.64,1);
+  --serif:"Playfair Display", Georgia, serif;
+  --sans:"Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0; font-family:var(--sans); color:var(--texto); line-height:1.6;
+  background:var(--bg1); overflow-x:hidden; min-height:100vh;
+}
+/* Gradiente noturno fixo atrás de tudo */
+.ceu-fundo{position:fixed;inset:0;z-index:-3;
+  background:radial-gradient(ellipse at 20% 0%, #1d1650 0%, transparent 55%),
+             radial-gradient(ellipse at 90% 100%, #2a1352 0%, transparent 50%),
+             linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg1) 100%);}
+#estrelas-bg{position:fixed;inset:0;z-index:-2;width:100%;height:100%;pointer-events:none}
+.spotlight{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;z-index:-1;
+  pointer-events:none;border-radius:50%;opacity:0;transition:opacity .4s;
+  background:radial-gradient(circle, rgba(183,148,246,.16) 0%, rgba(183,148,246,.06) 35%, transparent 70%);}
+body.mouse-fino .spotlight{opacity:1}
+
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0 0 .5em}
+h2{font-size:clamp(1.9rem,5vw,2.9rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 1em}
+a{color:var(--rosa)}
+img{max-width:100%;display:block}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:3px;border-radius:8px}
+
+.secao{position:relative;padding:96px 20px 72px;max-width:1120px;margin:0 auto;scroll-margin-top:var(--nav-h)}
+.secao-topo{text-align:center;max-width:720px;margin:0 auto 40px}
+.kicker{display:inline-block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lilas);margin-bottom:10px}
+.gradiente{background:linear-gradient(90deg,var(--rosa),var(--lilas),var(--ouro));-webkit-background-clip:text;background-clip:text;color:transparent}
+.suave{color:var(--suave)}
+.nota{font-size:.85rem;color:var(--suave)}
+
+/* Card com glassmorphism sutil */
+.card{background:var(--vidro);border:1px solid var(--borda);border-radius:var(--raio);padding:22px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);position:relative}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;gap:.5em;font:600 1rem var(--sans);color:#1a1040;
+  background:linear-gradient(135deg,var(--rosa),var(--lilas));border:0;border-radius:999px;padding:14px 28px;
+  cursor:pointer;text-decoration:none;box-shadow:0 8px 30px rgba(183,148,246,.35);
+  transition:transform .5s var(--elastico), box-shadow .3s, filter .3s;}
+.btn:hover{filter:brightness(1.08);box-shadow:0 10px 40px rgba(245,169,198,.5)}
+.btn:active{scale:.97}
+.btn-sec{background:transparent;color:var(--texto);border:1px solid var(--borda);box-shadow:none}
+.btn-sec:hover{background:rgba(255,255,255,.08);box-shadow:0 0 0 1px var(--lilas)}
+
+/* =========================================================
+   2. NAVEGAÇÃO FIXA
+   ========================================================= */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--nav-h);display:flex;align-items:center;
+  justify-content:space-between;padding:0 18px;transition:background .35s, backdrop-filter .35s, border-color .35s;
+  border-bottom:1px solid transparent}
+.nav.rolou{background:rgba(10,14,39,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--borda)}
+.marca{font-family:var(--serif);font-size:1.2rem;color:var(--texto);text-decoration:none;font-weight:700}
+.marca span{color:var(--rosa)}
+.nav-links{display:none;gap:22px;list-style:none;margin:0;padding:0}
+.nav-links a, .link-anim{position:relative;color:var(--suave);text-decoration:none;font-size:.92rem;padding:4px 0;transition:color .25s}
+.nav-links a::after, .link-anim::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:100%;
+  background:linear-gradient(90deg,var(--rosa),var(--lilas));transform:scaleX(0);transform-origin:right;transition:transform .35s ease}
+.nav-links a:hover, .nav-links a.ativo{color:var(--texto)}
+.nav-links a:hover::after, .nav-links a.ativo::after, .link-anim:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-dir{display:flex;align-items:center;gap:14px}
+
+/* Dropdown genérico (nav e filtro) */
+.dd{position:relative}
+.dd-btn{display:inline-flex;align-items:center;gap:8px;font:500 .92rem var(--sans);color:var(--texto);
+  background:rgba(255,255,255,.07);border:1px solid var(--borda);border-radius:999px;padding:9px 16px;cursor:pointer;
+  transition:background .25s, box-shadow .25s, transform .25s}
+.dd-btn:hover{background:rgba(255,255,255,.12);box-shadow:0 0 0 1px var(--lilas)}
+.dd-btn .seta{transition:transform .3s;display:inline-block}
+.dd.aberto .dd-btn .seta{transform:rotate(180deg)}
+.dd-menu{position:absolute;right:0;top:calc(100% + 10px);min-width:230px;list-style:none;margin:0;padding:8px;
+  background:rgba(18,16,52,.92);border:1px solid var(--borda);border-radius:16px;backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(0,0,0,.45);z-index:60;
+  opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:top right;
+  transition:opacity .22s, transform .3s var(--elastico), visibility 0s .3s}
+.dd.aberto .dd-menu{opacity:1;visibility:visible;transform:none;transition:opacity .22s, transform .3s var(--elastico)}
+.dd-menu [role^="menuitem"]{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:10px;
+  color:var(--texto);text-decoration:none;font:400 .93rem var(--sans);background:none;border:0;cursor:pointer;transition:background .2s, padding .25s}
+.dd-menu [role^="menuitem"]:hover, .dd-menu [role^="menuitem"]:focus-visible{background:rgba(183,148,246,.18);padding-left:16px;outline:none}
+.dd-menu [aria-checked="true"]{color:var(--ouro)}
+.dd-menu [aria-checked="true"]::after{content:"✓";margin-left:auto}
+
+/* =========================================================
+   3. HERO
+   ========================================================= */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:110px 20px 60px;position:relative}
+.hero h1{font-size:clamp(2.6rem,11vw,6.4rem);font-weight:700;margin-bottom:.15em;letter-spacing:-.01em}
+.hero h1 .letra{display:inline-block;opacity:0;transform:translateY(.5em) rotate(6deg);filter:blur(6px);
+  animation:letra .9s var(--elastico) forwards;animation-delay:calc(var(--i) * 70ms + 200ms)}
+.hero h1 .amp{color:var(--rosa);font-style:italic}
+@keyframes letra{to{opacity:1;transform:none;filter:none}}
+.hero .sub{font-size:clamp(1.05rem,3.4vw,1.35rem);color:var(--suave);margin-bottom:36px;opacity:0;animation:sobe 1s 1.5s forwards}
+@keyframes sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.contador{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:640px;margin-bottom:40px;
+  opacity:0;animation:sobe 1s 1.8s forwards}
+.contador .un{padding:14px 4px;text-align:center;border-radius:16px}
+.contador b{display:block;font-family:var(--serif);font-size:clamp(1.5rem,6vw,2.6rem);font-variant-numeric:tabular-nums;color:var(--texto)}
+.contador small{font-size:clamp(.62rem,2.4vw,.78rem);letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+.hero .btn{opacity:0;animation:sobe 1s 2.1s forwards}
+.rolar-dica{position:absolute;bottom:22px;left:50%;translate:-50% 0;font-size:.75rem;color:var(--suave);letter-spacing:.15em;
+  text-transform:uppercase;opacity:.7}
+.rolar-dica::after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(var(--lilas),transparent);
+  animation:pinga 2s infinite}
+@keyframes pinga{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* =========================================================
+   4. MAPA DO CÉU
+   ========================================================= */
+.ceu-grid{display:grid;gap:24px}
+.mapa-box{padding:16px;display:flex;flex-direction:column;align-items:center}
+.mapa-wrap{position:relative;width:100%;max-width:620px;aspect-ratio:1}
+#mapa-ceu{width:100%;height:100%;display:block;touch-action:manipulation;cursor:crosshair}
+.tooltip{position:absolute;z-index:5;pointer-events:none;max-width:230px;padding:10px 12px;border-radius:12px;font-size:.84rem;
+  background:rgba(14,12,44,.94);border:1px solid rgba(183,148,246,.45);box-shadow:0 10px 30px rgba(0,0,0,.4);
+  opacity:0;transform:translate(-50%,calc(-100% - 14px)) scale(.95);transition:opacity .15s, transform .2s}
+.tooltip.on{opacity:1;transform:translate(-50%,calc(-100% - 14px)) scale(1)}
+.tooltip strong{display:block;font-family:var(--serif);color:var(--ouro);font-size:.98rem}
+.tooltip em{display:block;color:var(--suave);font-style:normal;font-size:.75rem}
+.controle-hora{width:100%;max-width:620px;margin-top:14px}
+.controle-hora label{display:flex;justify-content:space-between;font-size:.88rem;color:var(--suave);margin-bottom:6px}
+.controle-hora output{color:var(--ouro);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--lilas);cursor:pointer;height:28px}
+.mapa-legenda{display:flex;flex-wrap:wrap;gap:12px 18px;justify-content:center;font-size:.8rem;color:var(--suave);margin-top:10px}
+.mapa-legenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.infos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.info{padding:16px}
+.info .rot{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--suave);display:block;margin-bottom:4px}
+.info .val{font-family:var(--serif);font-size:1.45rem;color:var(--texto);font-variant-numeric:tabular-nums}
+.info .det{font-size:.8rem;color:var(--suave);display:block;margin-top:2px}
+.info.largo{grid-column:1/-1}
+.lua-card{display:flex;align-items:center;gap:16px}
+.lua-btn{background:none;border:0;padding:0;cursor:pointer;border-radius:50%;flex:none;transition:transform .4s var(--elastico), filter .3s}
+.lua-btn:hover{transform:scale(1.08);filter:drop-shadow(0 0 14px rgba(246,211,101,.5))}
+.lua-btn.pulso{animation:pulso .5s}
+@keyframes pulso{50%{transform:scale(1.18)}}
+.planetas{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.planetas li{display:flex;align-items:center;gap:8px;font-size:.9rem}
+.planetas i{width:10px;height:10px;border-radius:50%;flex:none}
+.curiosidades{display:grid;gap:14px;margin-top:28px}
+.curiosidades .card{padding:20px}
+.curiosidades .ic{font-size:1.6rem;display:block;margin-bottom:6px}
+.erro-astro{color:var(--rosa)}
+
+/* =========================================================
+   5. SIGNOS + TILT
+   ========================================================= */
+.signos{display:grid;gap:20px;perspective:1000px}
+.tilt{transform-style:preserve-3d;transition:transform .6s var(--elastico), box-shadow .3s;will-change:transform;overflow:hidden}
+.tilt .brilho{position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .3s;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,.22), transparent 55%)}
+.tilt:hover .brilho{opacity:1}
+.tilt:hover{box-shadow:0 20px 60px rgba(183,148,246,.18)}
+.signo{text-align:center;padding:30px 24px}
+.signo .simb{font-size:3.4rem;line-height:1;display:block;margin-bottom:10px;filter:drop-shadow(0 0 18px rgba(183,148,246,.6))}
+.signo .nome{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa)}
+.signo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;text-align:left;margin:18px auto;max-width:280px;font-size:.92rem}
+.signo dt{color:var(--suave)}
+.signo dd{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 18px;padding:0;list-style:none}
+.tags li{padding:5px 12px;border-radius:999px;background:rgba(183,148,246,.14);border:1px solid rgba(183,148,246,.3);font-size:.82rem}
+.frase{font-family:var(--serif);font-style:italic;font-size:1.08rem;color:var(--texto)}
+.ar{text-align:center;background:linear-gradient(160deg,rgba(183,148,246,.16),rgba(245,169,198,.1))}
+.ar .icones{font-size:2rem;letter-spacing:.3em}
+.leao{text-align:center;margin-top:20px;background:linear-gradient(160deg,rgba(246,211,101,.13),rgba(245,169,198,.08))}
+.leao .simb{font-size:2.4rem;color:var(--ouro)}
+
+/* =========================================================
+   6. LINHA DO TEMPO
+   ========================================================= */
+.filtro-barra{display:flex;justify-content:center;margin-bottom:36px}
+.filtro-barra .dd-menu{left:50%;right:auto;transform-origin:top center;translate:-50% 0}
+.timeline{position:relative;list-style:none;margin:0 auto;padding:0 0 0 34px;max-width:860px}
+.timeline::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;
+  background:linear-gradient(var(--lilas),var(--rosa),transparent)}
+.t-item{position:relative;margin-bottom:22px}
+.t-item[hidden]{display:none}
+.t-item::before{content:"";position:absolute;left:-28px;top:26px;width:12px;height:12px;border-radius:50%;
+  background:var(--ouro);box-shadow:0 0 0 4px rgba(246,211,101,.18),0 0 18px var(--ouro)}
+.t-card{display:flex;gap:16px;align-items:flex-start;transition:transform .3s, border-color .3s}
+.t-card:hover{transform:translateX(4px);border-color:rgba(183,148,246,.5)}
+.t-ic{font-size:1.7rem;line-height:1;flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.07)}
+.t-ano{font-family:var(--serif);font-size:1.6rem;font-weight:700;color:var(--ouro);line-height:1}
+.t-cat{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--lilas);margin-left:8px}
+.t-card h3{margin:.35em 0 .25em;font-size:1.12rem}
+.t-card p{margin:0;color:var(--suave);font-size:.93rem}
+
+/* =========================================================
+   7. NÚMEROS
+   ========================================================= */
+.numeros{display:grid;gap:20px}
+.numero{text-align:center;padding:34px 20px}
+.numero .big{font-family:var(--serif);font-size:clamp(2.6rem,9vw,4.4rem);font-weight:700;font-variant-numeric:tabular-nums;display:block;line-height:1.1}
+.numero .onde{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+.fecho{text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,3.6vw,1.6rem);margin:40px auto 0;max-width:680px}
+
+/* =========================================================
+   8. CARTA / ENVELOPE
+   ========================================================= */
+.carta-wrap{position:relative;max-width:540px;height:500px;margin:0 auto}
+.envelope{position:absolute;left:0;right:0;bottom:0;height:250px;border:0;padding:0;background:none;cursor:pointer;
+  border-radius:14px;perspective:900px;font:inherit;color:inherit}
+.env-fundo{position:absolute;inset:0;background:#2b1f5c;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.papel{position:absolute;left:5%;right:5%;bottom:12px;height:300px;z-index:1;border-radius:10px;padding:28px 26px;text-align:left;
+  background:linear-gradient(#fffaf3,#f8efe6);color:#2d2250;box-shadow:0 6px 20px rgba(0,0,0,.25);
+  transition:transform 1s .45s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.papel p{font-family:var(--serif);font-size:1.12rem;line-height:1.6;color:#2d2250}
+.papel .assin{font-family:var(--serif);font-style:italic;text-align:right;color:#6b3fb3;margin-top:18px}
+.bolso{position:absolute;inset:0;z-index:2;border-radius:14px;
+  background:linear-gradient(160deg,#4a3392,#35246f);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.aba{position:absolute;left:0;right:0;top:0;height:58%;z-index:3;transform-origin:top;
+  background:linear-gradient(#5b40a8,#45308a);clip-path:polygon(0 0,100% 0,50% 100%);
+  transition:transform .6s ease, z-index 0s .3s}
+.selo{position:absolute;left:50%;top:52%;z-index:4;translate:-50% -50%;width:62px;height:62px;border-radius:50%;
+  display:grid;place-items:center;font-size:1.6rem;background:radial-gradient(circle at 35% 30%,#f9b9d3,#d9658f);
+  box-shadow:0 6px 18px rgba(0,0,0,.35);transition:opacity .3s, transform .4s var(--elastico)}
+.envelope:hover .selo{transform:scale(1.1)}
+.envelope-dica{position:absolute;left:0;right:0;bottom:-38px;text-align:center;font-size:.9rem;color:var(--suave);transition:opacity .3s}
+.carta-wrap.aberta .aba{transform:rotateX(180deg);z-index:0}
+.carta-wrap.aberta .selo, .carta-wrap.aberta .envelope-dica{opacity:0;pointer-events:none}
+.carta-wrap.aberta .papel{transform:translateY(-215px)}
+.carta-wrap.aberta .envelope{cursor:default}
+
+/* Música */
+.musica{max-width:640px;margin:0 auto;text-align:center}
+.musica iframe{width:100%;height:152px;border:0;border-radius:14px;margin-top:10px}
+.disco{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;
+  background:radial-gradient(circle,#1a1040 0 14%,var(--rosa) 15% 19%,#120c30 20% 100%);
+  box-shadow:0 0 0 2px rgba(255,255,255,.08),0 0 30px rgba(183,148,246,.4);animation:gira 6s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* =========================================================
+   9. GALERIA
+   ========================================================= */
+.galeria{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.foto{padding:0;aspect-ratio:4/5;overflow:hidden;margin:0}
+.foto img, .foto video{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.foto:hover img, .foto:hover video{transform:scale(1.05)}
+.foto .vazia{width:100%;height:100%;display:grid;place-items:center;text-align:center;font-size:.82rem;color:var(--suave);padding:12px;
+  background:linear-gradient(150deg,rgba(183,148,246,.18),rgba(245,169,198,.08))}
+.foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;font-size:.9rem;
+  background:linear-gradient(transparent,rgba(10,14,39,.9));transform:translateY(0);transition:transform .35s, opacity .35s}
+
+/* =========================================================
+   10. RODAPÉ, CURSOR, VOLTAR AO TOPO, EASTER EGG
+   ========================================================= */
+footer{text-align:center;padding:60px 20px 90px;color:var(--suave);font-size:.92rem;border-top:1px solid var(--borda);margin-top:40px}
+footer .compacto{font-variant-numeric:tabular-nums;color:var(--texto);margin-top:6px;font-size:1rem}
+
+.topo{position:fixed;right:18px;bottom:18px;z-index:40;width:54px;height:54px;border-radius:50%;border:1px solid var(--borda);
+  background:rgba(26,16,64,.8);backdrop-filter:blur(10px);color:var(--ouro);cursor:pointer;display:grid;place-items:center;
+  opacity:0;visibility:hidden;transform:translateY(20px) scale(.8);
+  transition:opacity .3s, transform .5s var(--elastico), visibility 0s .3s, box-shadow .3s}
+.topo.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s, transform .5s var(--elastico), box-shadow .3s}
+.topo:hover{box-shadow:0 0 24px rgba(246,211,101,.45);transform:scale(1.08)}
+
+.cursor{position:fixed;left:0;top:0;z-index:999;pointer-events:none;width:22px;height:22px;margin:-11px 0 0 -11px;display:none;
+  transition:width .25s, height .25s, margin .25s, opacity .3s}
+.cursor svg{width:100%;height:100%;filter:drop-shadow(0 0 6px rgba(245,169,198,.8))}
+.cursor.grande{width:40px;height:40px;margin:-20px 0 0 -20px}
+body.mouse-fino.cursor-on{cursor:none}
+body.mouse-fino.cursor-on a, body.mouse-fino.cursor-on button, body.mouse-fino.cursor-on input, body.mouse-fino.cursor-on canvas{cursor:none}
+body.mouse-fino .cursor{display:block}
+
+.magnetico{transition:transform .6s var(--elastico)}
+
+.egg{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:rgba(6,8,24,.78);backdrop-filter:blur(6px);
+  opacity:0;visibility:hidden;transition:opacity .5s, visibility 0s .5s}
+.egg.on{opacity:1;visibility:visible;transition:opacity .5s}
+.egg canvas{position:absolute;inset:0;width:100%;height:100%}
+.egg-msg{position:relative;max-width:560px;text-align:center;font-family:var(--serif);font-size:clamp(1.5rem,5vw,2.4rem);line-height:1.35;
+  transform:scale(.9);transition:transform .8s var(--elastico)}
+.egg.on .egg-msg{transform:none}
+.egg-msg .btn{margin-top:28px;font-size:.95rem}
+
+/* Scroll reveal */
+.revelar{opacity:0;transform:translateY(34px);transition:opacity .8s ease, transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--atraso,0ms)}
+.revelar.visivel{opacity:1;transform:none}
+
+/* =========================================================
+   11. TELAS MAIORES
+   ========================================================= */
+@media (min-width:760px){
+  .secao{padding:120px 32px 90px}
+  .ceu-grid{grid-template-columns:1.25fr 1fr;align-items:start}
+  .curiosidades{grid-template-columns:repeat(3,1fr)}
+  .signos{grid-template-columns:1fr 1fr}
+  .signos .ar{grid-column:1/-1}
+  .numeros{grid-template-columns:1fr 1fr}
+  .galeria{grid-template-columns:repeat(3,1fr)}
+  .foto figcaption{transform:translateY(100%);opacity:0}
+  .foto:hover figcaption, .foto:focus-within figcaption{transform:none;opacity:1}
+  .papel{padding:34px 36px}
+  .papel p{font-size:1.25rem}
+}
+@media (min-width:980px){
+  .nav-links{display:flex}
+  .signos{grid-template-columns:1fr 1.1fr 1fr;align-items:stretch}
+  .signos .ar{grid-column:auto;display:flex;flex-direction:column;justify-content:center}
+  .timeline{padding-left:0}
+  .timeline::before{left:50%;translate:-1px 0}
+  .t-item{width:50%;padding-right:40px}
+  .t-item.dir{margin-left:50%;padding:0 0 0 40px}
+  .t-item::before{left:auto;right:-6px}
+  .t-item.dir::before{right:auto;left:-6px}
+}
+
+/* Movimento reduzido: desliga animações pesadas */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+  .revelar{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="ceu-fundo" aria-hidden="true"></div>
+<canvas id="estrelas-bg" aria-hidden="true"></canvas>
+<div class="spotlight" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true">
+  <svg viewBox="0 0 24 24"><path fill="#f5a9c6" d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 4.5 6.7 4.5c2.2 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.1-2.4 4.3-2.4 3.8 0 5.8 4.1 4.3 7.4C19.5 16.4 12 21 12 21z"/></svg>
+</div>
+
+<a href="#ceu" class="sr-only">Pular para o conteúdo</a>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <a href="#inicio" class="marca" aria-label="Início">J <span>♥</span> J</a>
+  <div class="nav-dir">
+    <ul class="nav-links">
+      <li><a href="#ceu">O céu</a></li>
+      <li><a href="#signos">Signos</a></li>
+      <li><a href="#historia">História</a></li>
+      <li><a href="#numeros">Números</a></li>
+      <li><a href="#carta">Carta</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+    </ul>
+    <div class="dd" id="dd-nav">
+      <button class="dd-btn magnetico" data-dd-btn aria-haspopup="true" aria-expanded="false" aria-controls="menu-nav" aria-label="Explorar seções">
+        Explorar <span class="seta" aria-hidden="true">▾</span>
+      </button>
+      <ul class="dd-menu" id="menu-nav" role="menu" data-dd-menu aria-label="Seções do site">
+        <li role="none"><a role="menuitem" tabindex="-1" href="#inicio">🏠 Início</a></li>
+        <li role="none"><a role="menuitem" tabindex="-1" href="#ceu">✨ O céu da nossa noite</a></li>
+        <li role="none"><a role="menuitem" tabindex="-1" href="#signos">♒ Nossos signos</a></li>
+        <li role="none"><a role="menuitem" tabindex="-1" href="#historia">📜 16 de agosto na história</a></li>
+        <li role="none"><a role="menuitem" tabindex="-1" href="#numeros">👶 Quantos nasceram</a></li>
+        <li role="none"><a role="menuitem" tabindex="-1" href="#carta">💌 Carta</a></li>
+        <li role="none"><a role="menuitem" tabindex="-1" href="#musica">🎵 Nossa música</a></li>
+        <li role="none"><a role="menuitem" tabindex="-1" href="#galeria">📷 Galeria</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= 1. HERO ================= -->
+<section class="hero" id="inicio" aria-labelledby="titulo">
+  <h1 id="titulo" aria-label="Julia & Jaqueline"></h1>
+  <p class="sub">4 meses desde 16 de agosto de 2026</p>
+  <div class="contador" role="timer" aria-live="off" aria-label="Tempo juntas">
+    <div class="un card"><b data-t="meses">0</b><small>meses</small></div>
+    <div class="un card"><b data-t="dias">0</b><small>dias</small></div>
+    <div class="un card"><b data-t="horas">00</b><small>horas</small></div>
+    <div class="un card"><b data-t="minutos">00</b><small>min</small></div>
+    <div class="un card"><b data-t="segundos">00</b><small>seg</small></div>
+  </div>
+  <a href="#ceu" class="btn magnetico" aria-label="Ver o nosso céu">Ver o nosso céu ✨</a>
+  <span class="rolar-dica" aria-hidden="true">role</span>
+</section>
+
+<!-- ================= 2. O CÉU ================= -->
+<section class="secao" id="ceu" aria-labelledby="ceu-t" tabindex="-1">
+  <div class="secao-topo revelar">
+    <span class="kicker">16 · 08 · 2026 — Torrinha, SP</span>
+    <h2 id="ceu-t">O céu da <span class="gradiente">nossa noite</span></h2>
+    <p class="suave">Posições reais calculadas com a biblioteca <em>astronomy-engine</em> para as coordenadas aproximadas de Torrinha-SP. Passe o mouse (ou toque) nas estrelas e planetas.</p>
+  </div>
+
+  <div class="ceu-grid">
+    <div class="card mapa-box revelar">
+      <div class="mapa-wrap">
+        <canvas id="mapa-ceu" role="img" aria-label="Mapa do céu de Torrinha-SP em 16 de agosto de 2026"></canvas>
+        <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+      </div>
+      <div class="controle-hora">
+        <label for="hora">Horário no céu <output id="hora-out" for="hora">01:00 · 16/08</output></label>
+        <input type="range" id="hora" min="0" max="720" step="10" value="420" aria-describedby="hora-desc">
+        <span id="hora-desc" class="nota">Arraste para ver o céu de 18h (15/08) até 6h (16/08), horário de Brasília.</span>
+      </div>
+      <div class="mapa-legenda" aria-hidden="true">
+        <span><i style="background:#fff6dc"></i>estrelas</span>
+        <span><i style="background:#ffb38a"></i>planetas</span>
+        <span><i style="background:transparent;border:1px dashed var(--ouro)"></i>eclíptica</span>
+        <span>N no topo · L à esquerda (olhando para cima)</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="infos" id="infos" aria-live="polite">
+        <div class="info card revelar"><span class="rot">Nascer do Sol</span><span class="val" id="i-nascer">—</span><span class="det">16/08/2026</span></div>
+        <div class="info card revelar"><span class="rot">Pôr do Sol</span><span class="val" id="i-por">—</span><span class="det">16/08/2026</span></div>
+        <div class="info card largo lua-card revelar">
+          <button class="lua-btn" id="lua-btn" aria-label="Lua da nossa noite (tem um segredo aqui)">
+            <svg id="lua-svg" width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"></svg>
+          </button>
+          <div>
+            <span class="rot">Fase da Lua (01:00)</span>
+            <span class="val" id="i-fase">—</span>
+            <span class="det" id="i-fase-det">—</span>
+          </div>
+        </div>
+        <div class="info card revelar"><span class="rot">Nascer da Lua</span><span class="val" id="i-lua-nasce">—</span><span class="det">16/08/2026</span></div>
+        <div class="info card revelar"><span class="rot">Pôr da Lua</span><span class="val" id="i-lua-poe">—</span><span class="det">16/08/2026</span></div>
+        <div class="info card largo revelar">
+          <span class="rot">Crepúsculo</span>
+          <span class="det" id="i-crep">—</span>
+        </div>
+        <div class="info card largo revelar">
+          <span class="rot">Planetas visíveis na noite de 15 para 16</span>
+          <ul class="planetas" id="i-planetas"><li class="suave">Calculando…</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="curiosidades">
+    <div class="card revelar"><span class="ic" aria-hidden="true">🌑</span><h3>Um eclipse, 4 dias antes</h3>
+      <p class="suave" id="c-eclipse">Em 12/08/2026 houve um eclipse solar total, visível na Europa — quatro dias antes do nosso começo.</p></div>
+    <div class="card revelar"><span class="ic" aria-hidden="true">☄️</span><h3>Perseidas no fim</h3>
+      <p class="suave">A chuva de meteoros Perseidas estava terminando: estrelas cadentes ainda eram possíveis naquela noite, como se o céu ainda guardasse alguns desejos.</p></div>
+    <div class="card revelar"><span class="ic" aria-hidden="true">🌒</span><h3>Lua de começo</h3>
+      <p class="suave" id="c-lua">Uma Lua crescente, recém-saída da Lua Nova — como um começo.</p></div>
+  </div>
+</section>
+
+<!-- ================= 3. SIGNOS ================= -->
+<section class="secao" id="signos" aria-labelledby="signos-t" tabindex="-1">
+  <div class="secao-topo revelar">
+    <span class="kicker">Ar + Ar</span>
+    <h2 id="signos-t">Nossos <span class="gradiente">signos</span></h2>
+  </div>
+  <div class="signos">
+    <article class="card tilt signo revelar">
+      <span class="brilho" aria-hidden="true"></span>
+      <span class="simb" aria-hidden="true">♒</span>
+      <h3>Aquário</h3>
+      <span class="nome">Julia</span>
+      <dl><dt>Elemento</dt><dd>Ar</dd><dt>Regente</dt><dd>Urano (e Saturno, na tradição)</dd></dl>
+      <ul class="tags"><li>Original</li><li>Livre</li><li>Visionária</li></ul>
+      <p class="frase">“Sonha com o futuro inteiro, mas escolhe, todo dia, o agora com você.”</p>
+    </article>
+
+    <article class="card tilt ar revelar">
+      <span class="brilho" aria-hidden="true"></span>
+      <span class="icones" aria-hidden="true">♒ 💜 ♊</span>
+      <h3>Dois signos de Ar</h3>
+      <p class="suave">Curiosidade que não acaba, liberdade que não prende, conversas que viram madrugada e uma criatividade que transforma qualquer terça-feira em aventura. O Ar é o elemento das ideias — e a gente vive inventando motivos novos para sorrir.</p>
+    </article>
+
+    <article class="card tilt signo revelar">
+      <span class="brilho" aria-hidden="true"></span>
+      <span class="simb" aria-hidden="true">♊</span>
+      <h3>Gêmeos</h3>
+      <span class="nome">Jaqueline</span>
+      <dl><dt>Elemento</dt><dd>Ar</dd><dt>Regente</dt><dd>Mercúrio</dd></dl>
+      <ul class="tags"><li>Curiosa</li><li>Comunicativa</li><li>Versátil</li></ul>
+      <p class="frase">“Tem mil assuntos por minuto — e eu quero ouvir cada um deles.”</p>
+    </article>
+  </div>
+  <div class="card tilt leao revelar">
+    <span class="brilho" aria-hidden="true"></span>
+    <span class="simb" aria-hidden="true">♌</span>
+    <h3>O dia em que começamos era regido por Leão ♌, o signo do coração.</h3>
+    <p class="suave" id="sol-leao">Em 16/08/2026 o Sol estava em Leão.</p>
+  </div>
+</section>
+
+<!-- ================= 4. HISTÓRIA ================= -->
+<section class="secao" id="historia" aria-labelledby="hist-t" tabindex="-1">
+  <div class="secao-topo revelar">
+    <span class="kicker">Antes de nós</span>
+    <h2 id="hist-t">16 de agosto <span class="gradiente">na história</span></h2>
+    <p class="suave">Muita coisa já tinha acontecido nesse dia — mas faltava a gente.</p>
+  </div>
+  <div class="filtro-barra revelar">
+    <div class="dd" id="dd-filtro">
+      <button class="dd-btn" data-dd-btn aria-haspopup="true" aria-expanded="false" aria-controls="menu-filtro">
+        Filtrar: <strong id="filtro-rot">Todos</strong> <span class="seta" aria-hidden="true">▾</span>
+      </button>
+      <ul class="dd-menu" id="menu-filtro" role="menu" data-dd-menu aria-label="Filtrar linha do tempo por categoria">
+        <li role="none"><button role="menuitemradio" tabindex="-1" aria-checked="true" data-cat="todos">Todos</button></li>
+        <li role="none"><button role="menuitemradio" tabindex="-1" aria-checked="false" data-cat="eventos">Eventos históricos</button></li>
+        <li role="none"><button role="menuitemradio" tabindex="-1" aria-checked="false" data-cat="feriados">Feriados e datas comemorativas</button></li>
+        <li role="none"><button role="menuitemradio" tabindex="-1" aria-checked="false" data-cat="nascimentos">Nascimentos famosos</button></li>
+        <li role="none"><button role="menuitemradio" tabindex="-1" aria-checked="false" data-cat="cultura">Cultura e música</button></li>
+        <li role="none"><button role="menuitemradio" tabindex="-1" aria-checked="false" data-cat="ciencia">Ciência</button></li>
+      </ul>
+    </div>
+  </div>
+  <ol class="timeline" id="timeline" aria-live="polite"></ol>
+</section>
+
+<!-- ================= 5. NÚMEROS ================= -->
+<section class="secao" id="numeros" aria-labelledby="num-t" tabindex="-1">
+  <div class="secao-topo revelar">
+    <span class="kicker">16/08/2026</span>
+    <h2 id="num-t">Quantas pessoas <span class="gradiente">nasceram nesse dia</span></h2>
+    <p class="suave">Estimativas médias diárias — não são contagens exatas daquele dia.</p>
+  </div>
+  <div class="numeros">
+    <div class="card numero revelar">
+      <span class="onde">🌍 No mundo</span>
+      <span class="big gradiente" data-contar="370000" data-prefixo="~">0</span>
+      <span class="nota">≈ 4 nascimentos por segundo · estimativa média da ONU</span>
+    </div>
+    <div class="card numero revelar">
+      <span class="onde">🇧🇷 No Brasil</span>
+      <span class="big gradiente" data-contar="6900" data-prefixo="~">0</span>
+      <span class="nota">média diária estimada com base em IBGE/SINASC</span>
+    </div>
+  </div>
+  <p class="fecho revelar">“Entre milhares de começos no mundo naquele dia, o nosso foi o mais bonito.”</p>
+</section>
+
+<!-- ================= 6. CARTA ================= -->
+<section class="secao" id="carta" aria-labelledby="carta-t" tabindex="-1">
+  <div class="secao-topo revelar">
+    <span class="kicker">Para você</span>
+    <h2 id="carta-t">Uma carta para a <span class="gradiente">Jaqueline</span></h2>
+  </div>
+  <div class="carta-wrap revelar" id="carta-wrap">
+    <button class="envelope" id="envelope" aria-expanded="false" aria-controls="papel" aria-label="Abrir a carta">
+      <span class="env-fundo" aria-hidden="true"></span>
+      <span class="papel" id="papel">
+        <p id="carta-texto"></p>
+        <p class="assin" id="carta-assin"></p>
+      </span>
+      <span class="bolso" aria-hidden="true"></span>
+      <span class="aba" aria-hidden="true"></span>
+      <span class="selo" aria-hidden="true">💜</span>
+      <span class="envelope-dica">Clique para abrir</span>
+    </button>
+  </div>
+</section>
+
+<!-- ================= MÚSICA ================= -->
+<section class="secao" id="musica" aria-labelledby="mus-t" tabindex="-1">
+  <div class="card musica revelar">
+    <div class="disco" aria-hidden="true"></div>
+    <span class="kicker">Trilha sonora</span>
+    <h2 id="mus-t" style="font-size:1.8rem"><span id="mus-titulo">Papoulas</span></h2>
+    <p class="suave" id="mus-artista">Yago Oproprio</p>
+    <div id="mus-player"></div>
+  </div>
+</section>
+
+<!-- ================= 7. GALERIA ================= -->
+<section class="secao" id="galeria" aria-labelledby="gal-t" tabindex="-1">
+  <div class="secao-topo revelar">
+    <span class="kicker">Memórias</span>
+    <h2 id="gal-t">Nossa <span class="gradiente">galeria</span></h2>
+  </div>
+  <div class="galeria" id="galeria-grid"></div>
+</section>
+</main>
+
+<!-- ================= 8. RODAPÉ ================= -->
+<footer>
+  <p>Feito com amor por Julia para Jaqueline · 16/12/2026</p>
+  <p class="compacto" id="contador-compacto" aria-label="Tempo juntas">—</p>
+</footer>
+
+<button class="topo" id="topo" aria-label="Voltar ao topo">
+  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+</button>
+
+<div class="egg" id="egg" role="dialog" aria-modal="true" aria-labelledby="egg-msg" aria-hidden="true">
+  <canvas id="egg-canvas" aria-hidden="true"></canvas>
+  <div class="egg-msg">
+    <p id="egg-msg"></p>
+    <button class="btn" id="egg-fechar">Fechar 💜</button>
+  </div>
+</div>
+
+<!-- Biblioteca de cálculos astronômicos (leve, sem dependências) -->
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2/astronomy.browser.min.js"></script>
+
+<script>
+/* =========================================================================
+   CONFIG — personalize tudo aqui
+   ========================================================================= */
+const CONFIG = {
+  nomes: { julia: 'Julia', jaque: 'Jaqueline' },
+  // Início do namoro (horário de Brasília, UTC-3 — o Brasil não tem horário de verão desde 2019)
+  inicio: '2026-08-16T00:00:00-03:00',
+  dataPresente: '16/12/2026',
+  ceu: {
+    lugar: 'Torrinha-SP',
+    lat: -22.4237,          // coordenadas aproximadas da cidade (nunca o endereço)
+    lon: -48.1731,
+    alturaM: 0,             // altitude do observador em metros (0 = nível de referência)
+    fuso: 'America/Sao_Paulo',
+    momento: '2026-08-16T01:00:00-03:00',   // instante padrão do mapa
+    inicioSlider: '2026-08-15T18:00:00-03:00' // slider vai de 18h (15/08) a 6h (16/08)
+  },
+  carta: {
+    texto: 'Feliz mais um mês de uma vida inteira! Eu quero tudo com você, Jaqueline Aparecida Catossi.',
+    assinatura: 'Com amor, Julia ♒💜'
+  },
+  musica: {
+    titulo: 'Papoulas',
+    artista: 'Yago Oproprio',
+    // Cole aqui o link da faixa no Spotify (ex.: https://open.spotify.com/track/XXXX) para ativar o player.
+    // Vazio = mostra um botão que abre a busca da música no Spotify.
+    spotify: 'https://open.spotify.com/intl-pt/track/4pjqWL23sQ2gGQIbyw8lXL'
+  },
+  // Fotos: { src: 'fotos/nos1.jpg', legenda: 'Nosso primeiro rolê', alt: 'Descrição da foto' }
+  // Para vídeo, use { video: 'fotos/video.mp4', legenda: '...' }. Troque as legendas e os alts à vontade!
+  fotos: [
+    { src: 'fotos/foto-11.jpeg', legenda: 'Meu lugar favorito', alt: 'Julia e Jaqueline abraçadas, rindo juntas' },
+    { src: 'fotos/foto-01.jpeg', legenda: 'Nós 💜', alt: 'Foto de Julia e Jaqueline' },
+    { src: 'fotos/foto-02.jpeg', legenda: 'Nosso jeitinho', alt: 'Foto de Julia e Jaqueline' },
+    { src: 'fotos/foto-03.jpeg', legenda: 'Sorriso que eu amo', alt: 'Foto de Julia e Jaqueline' },
+    { src: 'fotos/foto-04.jpeg', legenda: 'Um dia pra guardar', alt: 'Foto de Julia e Jaqueline' },
+    { video: 'fotos/video-01.mp4', legenda: 'Em movimento ✨', alt: 'Vídeo de Julia e Jaqueline' },
+    { src: 'fotos/foto-05.jpeg', legenda: 'Conversas infinitas', alt: 'Foto de Julia e Jaqueline' },
+    { src: 'fotos/foto-06.jpeg', legenda: 'Dois signos de Ar', alt: 'Foto de Julia e Jaqueline' },
+    { src: 'fotos/foto-07.jpeg', legenda: 'Você e eu', alt: 'Foto de Julia e Jaqueline' },
+    { src: 'fotos/foto-08.jpeg', legenda: 'Nosso céu particular', alt: 'Foto de Julia e Jaqueline' },
+    { src: 'fotos/foto-09.jpeg', legenda: 'Mais um capítulo', alt: 'Foto de Julia e Jaqueline' },
+    { src: 'fotos/foto-10.jpeg', legenda: 'Em todos os céus possíveis', alt: 'Foto de Julia e Jaqueline' }
+  ],
+  easterEgg: { cliques: 4, mensagem: '4 meses, e eu escolheria você em todos os céus possíveis. 💜' }
+};
+
+/* =========================================================================
+   Utilidades
+   ========================================================================= */
+const $  = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const REDUZIR = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOUSE_FINO = matchMedia('(hover: hover) and (pointer: fine)').matches; // false em celular/touch
+const lerp = (a, b, t) => a + (b - a) * t;
+const pad = n => String(n).padStart(2, '0');
+const fmtHora = new Intl.DateTimeFormat('pt-BR', { timeZone: CONFIG.ceu.fuso, hour: '2-digit', minute: '2-digit' });
+const fmtDataHora = new Intl.DateTimeFormat('pt-BR', { timeZone: CONFIG.ceu.fuso, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+const hora = d => d ? fmtHora.format(d) : '—';
+
+if (MOUSE_FINO) document.body.classList.add('mouse-fino', 'cursor-on');
+
+/* =========================================================================
+   1. HERO — título letra por letra
+   ========================================================================= */
+(function tituloAnimado() {
+  const h1 = $('#titulo');
+  const texto = `${CONFIG.nomes.julia} & ${CONFIG.nomes.jaque}`;
+  let i = 0;
+  // cada palavra fica num "bloco" para não quebrar no meio
+  texto.split(' ').forEach((palavra, pi, arr) => {
+    const bloco = document.createElement('span');
+    bloco.style.whiteSpace = 'nowrap';
+    bloco.setAttribute('aria-hidden', 'true');
+    [...palavra].forEach(ch => {
+      const s = document.createElement('span');
+      s.className = 'letra' + (ch === '&' ? ' amp' : '');
+      s.textContent = ch;
+      s.style.setProperty('--i', i++);
+      bloco.appendChild(s);
+    });
+    h1.appendChild(bloco);
+    if (pi < arr.length - 1) h1.appendChild(document.createTextNode(' '));
+  });
+})();
+
+/* =========================================================================
+   Contador de tempo juntas (meses de calendário + dias/horas/min/seg)
+   ========================================================================= */
+function tempoJuntas() {
+  const OFF = -3 * 3600e3; // trabalhamos na "hora de parede" de Brasília
+  const a = new Date(new Date(CONFIG.inicio).getTime() + OFF);
+  const b = new Date(Date.now() + OFF);
+  if (b < a) return { meses: 0, dias: 0, horas: 0, minutos: 0, segundos: 0 };
+  const somaMeses = n => {
+    const y = a.getUTCFullYear(), m = a.getUTCMonth() + n;
+    const ultimo = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(y, m, Math.min(a.getUTCDate(), ultimo), a.getUTCHours(), a.getUTCMinutes(), a.getUTCSeconds()));
+  };
+  let meses = (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + (b.getUTCMonth() - a.getUTCMonth());
+  let marco = somaMeses(meses);
+  if (marco > b) { meses--; marco = somaMeses(meses); }
+  let s = Math.floor((b - marco) / 1000);
+  const dias = Math.floor(s / 86400); s %= 86400;
+  const horas = Math.floor(s / 3600); s %= 3600;
+  return { meses, dias, horas, minutos: Math.floor(s / 60), segundos: s % 60 };
+}
+(function contador() {
+  const els = Object.fromEntries($$('[data-t]').map(e => [e.dataset.t, e]));
+  const compacto = $('#contador-compacto');
+  function tick() {
+    const t = tempoJuntas();
+    els.meses.textContent = t.meses;
+    els.dias.textContent = t.dias;
+    els.horas.textContent = pad(t.horas);
+    els.minutos.textContent = pad(t.minutos);
+    els.segundos.textContent = pad(t.segundos);
+    compacto.textContent = `${t.meses}m · ${t.dias}d · ${pad(t.horas)}h · ${pad(t.minutos)}min · ${pad(t.segundos)}s juntas 💜`;
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+/* =========================================================================
+   Fundo de estrelas (canvas leve) + spotlight do cursor
+   ========================================================================= */
+const mouse = { x: -9999, y: -9999 };
+(function fundoEstrelas() {
+  const cv = $('#estrelas-bg'), ctx = cv.getContext('2d');
+  let w, h, dpr, estrelas = [];
+  function criar() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(360, Math.round(w * h / 5500));
+    estrelas = Array.from({ length: n }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      r: Math.random() < .08 ? 1.6 + Math.random() : .4 + Math.random() * .9,
+      base: .25 + Math.random() * .55,
+      vel: .4 + Math.random() * 1.4, fase: Math.random() * 6.28,
+      cor: Math.random() < .15 ? '246,211,101' : Math.random() < .25 ? '183,148,246' : '255,255,255'
+    }));
+  }
+  function desenhar(t) {
+    ctx.clearRect(0, 0, w, h);
+    for (const e of estrelas) {
+      let a = REDUZIR ? e.base : e.base * (.6 + .4 * Math.sin(t * .001 * e.vel + e.fase));
+      // spotlight: estrelas próximas ao cursor brilham mais
+      const d = Math.hypot(e.x - mouse.x, e.y - mouse.y);
+      if (d < 200) a = Math.min(1, a + (1 - d / 200) * .7);
+      ctx.fillStyle = `rgba(${e.cor},${a})`;
+      ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, 6.283); ctx.fill();
+    }
+  }
+  let rodando = true;
+  function loop(t) { if (rodando) desenhar(t); requestAnimationFrame(loop); }
+  criar();
+  addEventListener('resize', () => { criar(); if (REDUZIR) desenhar(0); });
+  document.addEventListener('visibilitychange', () => { rodando = !document.hidden; });
+  if (REDUZIR) {
+    desenhar(0);
+    if (MOUSE_FINO) addEventListener('mousemove', () => requestAnimationFrame(() => desenhar(0)));
+  } else requestAnimationFrame(loop);
+})();
+
+/* =========================================================================
+   Interações de mouse: cursor, spotlight, magnético, tilt (só desktop)
+   ========================================================================= */
+if (MOUSE_FINO) {
+  const cursor = $('.cursor'), spot = $('.spotlight');
+  let cx = innerWidth / 2, cy = innerHeight / 2;
+  addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+  document.addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
+
+  // Cursor (coração) e spotlight seguem com leve atraso (lerp)
+  (function seguir() {
+    cx = lerp(cx, mouse.x, REDUZIR ? 1 : .18);
+    cy = lerp(cy, mouse.y, REDUZIR ? 1 : .18);
+    cursor.style.transform = `translate(${cx}px,${cy}px)`;
+    spot.style.transform = `translate(${mouse.x}px,${mouse.y}px)`;
+    requestAnimationFrame(seguir);
+  })();
+  const SEL_CLICAVEL = 'a, button, input, label, [role^="menuitem"], .tilt, #mapa-ceu';
+  document.addEventListener('mouseover', e => cursor.classList.toggle('grande', !!e.target.closest(SEL_CLICAVEL)));
+
+  // Botões magnéticos: atraídos quando o cursor chega a ~80px da borda
+  if (!REDUZIR) {
+    const RAIO = 80;
+    const mags = $$('.magnetico');
+    addEventListener('mousemove', e => {
+      for (const el of mags) {
+        const r = el.getBoundingClientRect();
+        const centroX = r.left + r.width / 2, centroY = r.top + r.height / 2;
+        const dx = e.clientX - centroX, dy = e.clientY - centroY;
+        const fora = Math.max(Math.abs(dx) - r.width / 2, Math.abs(dy) - r.height / 2, 0);
+        if (fora < RAIO) {
+          const forca = 1 - fora / RAIO;
+          el.style.transform = `translate(${dx * .3 * forca}px,${dy * .35 * forca}px)`;
+          el.style.transition = 'transform .2s ease-out';
+        } else if (el.style.transform) {
+          el.style.transition = ''; // volta com a transição elástica do CSS
+          el.style.transform = '';
+        }
+      }
+    }, { passive: true });
+
+    // Tilt 3D com reflexo de luz (máx. 10°)
+    $$('.tilt').forEach(card => {
+      const brilho = $('.brilho', card);
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        card.style.transition = 'transform .1s linear, box-shadow .3s';
+        card.style.transform = `rotateX(${(.5 - py) * 20}deg) rotateY(${(px - .5) * 20}deg) scale(1.02)`;
+        if (brilho) { brilho.style.setProperty('--gx', px * 100 + '%'); brilho.style.setProperty('--gy', py * 100 + '%'); }
+      });
+      card.addEventListener('mouseleave', () => { card.style.transition = ''; card.style.transform = ''; });
+    });
+  }
+}
+
+/* =========================================================================
+   Nav fixa, link ativo, rolagem suave com compensação, voltar ao topo
+   ========================================================================= */
+const nav = $('#nav'), btnTopo = $('#topo');
+addEventListener('scroll', () => {
+  nav.classList.toggle('rolou', scrollY > 20);
+  btnTopo.classList.toggle('on', scrollY > 400);
+}, { passive: true });
+
+function rolarPara(alvo) {
+  const y = alvo.getBoundingClientRect().top + scrollY - nav.offsetHeight + 1;
+  scrollTo({ top: alvo.id === 'inicio' ? 0 : y, behavior: REDUZIR ? 'auto' : 'smooth' });
+  alvo.focus?.({ preventScroll: true });
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const alvo = document.getElementById(a.getAttribute('href').slice(1));
+  if (!alvo) return;
+  e.preventDefault();
+  rolarPara(alvo);
+  history.replaceState(null, '', a.getAttribute('href'));
+});
+btnTopo.addEventListener('click', () => scrollTo({ top: 0, behavior: REDUZIR ? 'auto' : 'smooth' }));
+
+(function linkAtivo() {
+  const links = $$('.nav-links a');
+  const io = new IntersectionObserver(ents => ents.forEach(en => {
+    if (!en.isIntersecting) return;
+    links.forEach(l => l.classList.toggle('ativo', l.getAttribute('href') === '#' + en.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('main > section').forEach(s => io.observe(s));
+})();
+
+/* =========================================================================
+   Scroll reveal com atraso escalonado
+   ========================================================================= */
+function observarRevelar(raiz = document) {
+  const io = new IntersectionObserver(ents => ents.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('visivel');
+    io.unobserve(en.target);
+  }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  $$('.revelar:not(.visivel)', raiz).forEach(el => {
+    const irmaos = [...el.parentElement.children].filter(c => c.classList.contains('revelar'));
+    el.style.setProperty('--atraso', Math.min(irmaos.indexOf(el), 6) * 90 + 'ms');
+    io.observe(el);
+  });
+}
+
+/* =========================================================================
+   Dropdown acessível (clique, teclado: Enter/Espaço/setas/Home/End/Esc)
+   ========================================================================= */
+function dropdown(raiz, aoEscolher) {
+  const btn = $('[data-dd-btn]', raiz), menu = $('[data-dd-menu]', raiz);
+  const itens = () => $$('[role^="menuitem"]', menu);
+  const aberto = () => raiz.classList.contains('aberto');
+  function abrir(foco) {
+    raiz.classList.add('aberto'); btn.setAttribute('aria-expanded', 'true');
+    if (foco != null) requestAnimationFrame(() => itens().at(foco)?.focus());
+  }
+  function fechar(devolverFoco) {
+    raiz.classList.remove('aberto'); btn.setAttribute('aria-expanded', 'false');
+    if (devolverFoco) btn.focus();
+  }
+  btn.addEventListener('click', e => aberto() ? fechar() : abrir(e.detail === 0 ? 0 : null)); // detail 0 = teclado
+  btn.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); abrir(0); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); abrir(-1); }
+    if (e.key === 'Escape') fechar(true);
+  });
+  menu.addEventListener('keydown', e => {
+    const lista = itens(), i = lista.indexOf(document.activeElement);
+    const ir = n => { e.preventDefault(); lista[(n + lista.length) % lista.length].focus(); };
+    if (e.key === 'ArrowDown') ir(i + 1);
+    else if (e.key === 'ArrowUp') ir(i - 1);
+    else if (e.key === 'Home') ir(0);
+    else if (e.key === 'End') ir(-1);
+    else if (e.key === 'Escape') { e.preventDefault(); fechar(true); }
+    else if (e.key === 'Tab') fechar(false);
+    else if (e.key === ' ') { e.preventDefault(); document.activeElement.click(); }
+  });
+  menu.addEventListener('click', e => {
+    const it = e.target.closest('[role^="menuitem"]');
+    if (!it) return;
+    const devolver = aoEscolher ? aoEscolher(it) : false;
+    fechar(devolver);
+  });
+  document.addEventListener('click', e => { if (aberto() && !raiz.contains(e.target)) fechar(false); });
+}
+dropdown($('#dd-nav'));
+
+/* =========================================================================
+   4. LINHA DO TEMPO — apenas fatos verificados de 16 de agosto
+   ========================================================================= */
+const CATS = { eventos: 'Eventos históricos', feriados: 'Feriados e datas', nascimentos: 'Nascimentos', cultura: 'Cultura e música', ciencia: 'Ciência' };
+const FATOS = [
+  { ano: 'Todo ano', cat: 'feriados', ic: '🙏', t: 'Dia de São Roque', d: 'Celebração do santo protetor dos peregrinos e dos doentes, com festas tradicionais em várias cidades do interior.' },
+  { ano: '1777', cat: 'eventos', ic: '⚔️', t: 'Batalha de Bennington', d: 'Vitória das forças americanas durante a Guerra de Independência dos Estados Unidos.' },
+  { ano: '1845', cat: 'ciencia', ic: '🎞️', t: 'Nasce Gabriel Lippmann', d: 'Físico que criou um método de fotografia em cores e recebeu o Nobel de Física de 1908.' },
+  { ano: '1863', cat: 'feriados', ic: '🇩🇴', t: 'Dia da Restauração (República Dominicana)', d: 'O Grito de Capotillo dá início à Guerra da Restauração; a data é feriado nacional dominicano.' },
+  { ano: '1869', cat: 'feriados', ic: '🕊️', t: 'Dia das Crianças no Paraguai', d: 'Lembra as crianças que lutaram na Batalha de Acosta Ñu, durante a Guerra do Paraguai.' },
+  { ano: '1896', cat: 'eventos', ic: '⛏️', t: 'Ouro no Klondike', d: 'A descoberta de ouro no Canadá (Yukon) dá início à famosa Corrida do Ouro do Klondike.' },
+  { ano: '1920', cat: 'nascimentos', ic: '✒️', t: 'Nasce Charles Bukowski', d: 'Poeta e romancista que escreveu sobre a vida comum com crueza e ternura.' },
+  { ano: '1948', cat: 'cultura', ic: '⚾', t: 'Morre Babe Ruth', d: 'Uma das maiores lendas do beisebol, ícone do esporte americano.' },
+  { ano: '1954', cat: 'cultura', ic: '📰', t: 'Primeira edição da Sports Illustrated', d: 'Chega às bancas a revista que se tornaria referência no jornalismo esportivo.' },
+  { ano: '1954', cat: 'nascimentos', ic: '🎬', t: 'Nasce James Cameron', d: 'Diretor de “Titanic” e “Avatar”, dois dos filmes de maior bilheteria da história.' },
+  { ano: '1958', cat: 'nascimentos', ic: '🎤', t: 'Nasce Madonna', d: 'A Rainha do Pop, uma das artistas que mais venderam discos no mundo.' },
+  { ano: '1958', cat: 'nascimentos', ic: '🎭', t: 'Nasce Angela Bassett', d: 'Atriz premiada, conhecida por “Tina” e “Pantera Negra”.' },
+  { ano: '1960', cat: 'eventos', ic: '🇨🇾', t: 'Independência de Chipre', d: 'Chipre se torna independente do Reino Unido.' },
+  { ano: '1960', cat: 'ciencia', ic: '🪂', t: 'Salto da estratosfera', d: 'Joseph Kittinger salta de cerca de 31 km de altura (projeto Excelsior III), um marco para a ciência aeroespacial.' },
+  { ano: '1962', cat: 'nascimentos', ic: '😄', t: 'Nasce Steve Carell', d: 'O eterno Michael Scott de “The Office”.' },
+  { ano: '1977', cat: 'cultura', ic: '🎸', t: 'Morre Elvis Presley', d: 'O Rei do Rock deixa um legado que mudou a música popular para sempre.' },
+  { ano: '2009', cat: 'eventos', ic: '⚡', t: 'Usain Bolt: 9s58', d: 'Em Berlim, Bolt estabelece o recorde mundial dos 100 metros, que segue imbatível.' },
+  { ano: '2018', cat: 'cultura', ic: '👑', t: 'Morre Aretha Franklin', d: 'A Rainha do Soul, voz de “Respect” e uma das maiores cantoras de todos os tempos.' },
+  { ano: '2026', cat: 'eventos', ic: '💜', t: 'Julia & Jaqueline', d: 'O começo da nossa história. O evento mais importante desta lista (sem nenhuma imparcialidade).' }
+];
+(function linhaDoTempo() {
+  const ol = $('#timeline');
+  ol.innerHTML = FATOS.map((f, i) => `
+    <li class="t-item revelar ${i % 2 ? 'dir' : ''}" data-cat="${f.cat}">
+      <article class="card t-card">
+        <span class="t-ic" aria-hidden="true">${f.ic}</span>
+        <div>
+          <span class="t-ano">${f.ano}</span><span class="t-cat">${CATS[f.cat]}</span>
+          <h3>${f.t}</h3><p>${f.d}</p>
+        </div>
+      </article>
+    </li>`).join('');
+  const rot = $('#filtro-rot');
+  dropdown($('#dd-filtro'), item => {
+    const cat = item.dataset.cat;
+    $$('#menu-filtro [role="menuitemradio"]').forEach(b => b.setAttribute('aria-checked', b === item));
+    rot.textContent = item.textContent;
+    let vis = 0;
+    $$('.t-item', ol).forEach(li => {
+      const mostra = cat === 'todos' || li.dataset.cat === cat || li.dataset.cat === undefined;
+      li.hidden = !mostra;
+      if (mostra) {
+        li.classList.toggle('dir', vis++ % 2 === 1);
+        li.classList.remove('visivel');
+        li.style.setProperty('--atraso', Math.min(vis, 6) * 70 + 'ms');
+        requestAnimationFrame(() => requestAnimationFrame(() => li.classList.add('visivel')));
+      }
+    });
+    return true; // devolve o foco ao botão
+  });
+})();
+
+/* =========================================================================
+   5. Contadores animados de nascimentos
+   ========================================================================= */
+(function numeros() {
+  const io = new IntersectionObserver(ents => ents.forEach(en => {
+    if (!en.isIntersecting) return;
+    io.unobserve(en.target);
+    const el = en.target, alvo = +el.dataset.contar, pre = el.dataset.prefixo || '';
+    const fmt = n => pre + Math.round(n).toLocaleString('pt-BR');
+    if (REDUZIR) { el.textContent = fmt(alvo); return; }
+    const dur = 2200, t0 = performance.now();
+    (function passo(t) {
+      const p = Math.min(1, (t - t0) / dur);
+      el.textContent = fmt(alvo * (1 - Math.pow(1 - p, 4)));
+      if (p < 1) requestAnimationFrame(passo);
+    })(t0);
+  }), { threshold: .5 });
+  $$('[data-contar]').forEach(el => io.observe(el));
+})();
+
+/* =========================================================================
+   6. Carta / envelope
+   ========================================================================= */
+(function carta() {
+  $('#carta-texto').textContent = CONFIG.carta.texto;
+  $('#carta-assin').textContent = CONFIG.carta.assinatura;
+  const env = $('#envelope'), wrap = $('#carta-wrap');
+  env.addEventListener('click', () => {
+    if (wrap.classList.contains('aberta')) return;
+    wrap.classList.add('aberta');
+    env.setAttribute('aria-expanded', 'true');
+    env.setAttribute('aria-label', 'Carta aberta: ' + CONFIG.carta.texto + ' ' + CONFIG.carta.assinatura);
+  });
+})();
+
+/* =========================================================================
+   Música (Spotify)
+   ========================================================================= */
+(function musica() {
+  const m = CONFIG.musica, box = $('#mus-player');
+  $('#mus-titulo').textContent = m.titulo;
+  $('#mus-artista').textContent = m.artista;
+  const id = (m.spotify.match(/track[/:]([A-Za-z0-9]{22})/) || [])[1] || (/^[A-Za-z0-9]{22}$/.test(m.spotify) ? m.spotify : '');
+  if (id) {
+    box.innerHTML = `<iframe title="Player do Spotify: ${m.titulo} — ${m.artista}" src="https://open.spotify.com/embed/track/${id}?utm_source=generator&theme=0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+  } else {
+    const q = encodeURIComponent(`${m.titulo} ${m.artista}`);
+    box.innerHTML = `<a class="btn magnetico" href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener"
+      aria-label="Ouvir ${m.titulo}, de ${m.artista}, no Spotify (abre em nova aba)">▶ Ouvir no Spotify</a>`;
+  }
+})();
+
+/* =========================================================================
+   7. Galeria
+   ========================================================================= */
+(function galeria() {
+  const grid = $('#galeria-grid');
+  const fotos = CONFIG.fotos.length ? CONFIG.fotos
+    : Array.from({ length: 6 }, (_, i) => ({ src: '', legenda: `Memória ${i + 1}` }));
+  grid.innerHTML = fotos.map(f => `
+    <figure class="card tilt foto revelar" tabindex="0">
+      <span class="brilho" aria-hidden="true"></span>
+      ${f.video
+        ? `<video src="${f.video}" aria-label="${f.alt || f.legenda || 'Vídeo'}" muted loop playsinline preload="metadata" ${REDUZIR ? 'controls' : 'autoplay'}></video>`
+        : f.src
+        ? `<img src="${f.src}" alt="${f.alt || f.legenda || 'Foto de Julia e Jaqueline'}" loading="lazy" decoding="async">`
+        : `<div class="vazia" role="img" aria-label="Espaço para foto">📷<br>Adicione uma foto em CONFIG.fotos</div>`}
+      <figcaption>${f.legenda || ''}</figcaption>
+    </figure>`).join('');
+})();
+
+/* =========================================================================
+   Desenho da fase da Lua (SVG path reutilizado no canvas via Path2D)
+   fração = parte iluminada (0..1); espelhar = parte clara à esquerda
+   ========================================================================= */
+function caminhoLua(r, frac) {
+  const rx = r * Math.abs(2 * frac - 1);
+  const varre = frac < .5 ? 0 : 1;
+  return `M 0 ${-r} A ${r} ${r} 0 0 1 0 ${r} A ${rx} ${r} 0 0 ${varre} 0 ${-r} Z`;
+}
+// No hemisfério sul a Lua crescente aparece iluminada do lado esquerdo
+const ladoClaroEsquerda = crescendo => (CONFIG.ceu.lat < 0) === crescendo;
+
+function nomeFase(ang) {
+  if (ang < 6 || ang > 354) return 'Lua Nova';
+  if (ang < 84) return 'Lua Crescente';
+  if (ang < 96) return 'Quarto Crescente';
+  if (ang < 174) return 'Crescente Gibosa';
+  if (ang < 186) return 'Lua Cheia';
+  if (ang < 264) return 'Minguante Gibosa';
+  if (ang < 276) return 'Quarto Minguante';
+  return 'Lua Minguante';
+}
+
+/* =========================================================================
+   Easter egg: 4 cliques na Lua → estrelas cadentes + mensagem
+   ========================================================================= */
+const easterEgg = (function () {
+  let cliques = 0, rodando = false, ultimoFoco = null;
+  const egg = $('#egg'), cv = $('#egg-canvas'), ctx = cv.getContext('2d');
+  $('#egg-msg').textContent = CONFIG.easterEgg.mensagem;
+  let meteoros = [];
+  function novo() {
+    return { x: Math.random() * innerWidth * 1.2, y: -20 - Math.random() * innerHeight * .3,
+      v: 7 + Math.random() * 7, len: 80 + Math.random() * 140, a: 1 };
+  }
+  function animar() {
+    if (!rodando) return;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    if (meteoros.length < 14 && Math.random() < .25) meteoros.push(novo());
+    meteoros.forEach(m => {
+      m.x -= m.v * .8; m.y += m.v * .6; m.a -= .006;
+      const g = ctx.createLinearGradient(m.x, m.y, m.x + m.len * .8, m.y - m.len * .6);
+      g.addColorStop(0, `rgba(255,246,220,${m.a})`); g.addColorStop(1, 'rgba(183,148,246,0)');
+      ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath();
+      ctx.moveTo(m.x, m.y); ctx.lineTo(m.x + m.len * .8, m.y - m.len * .6); ctx.stroke();
+      ctx.fillStyle = `rgba(255,255,255,${m.a})`; ctx.beginPath(); ctx.arc(m.x, m.y, 1.8, 0, 6.28); ctx.fill();
+    });
+    meteoros = meteoros.filter(m => m.a > 0 && m.y < innerHeight + 50 && m.x > -200);
+    requestAnimationFrame(animar);
+  }
+  function abrir() {
+    ultimoFoco = document.activeElement;
+    cv.width = innerWidth; cv.height = innerHeight;
+    egg.classList.add('on'); egg.setAttribute('aria-hidden', 'false');
+    $('#egg-fechar').focus();
+    if (!REDUZIR) { rodando = true; meteoros = []; animar(); }
+  }
+  function fechar() {
+    rodando = false; egg.classList.remove('on'); egg.setAttribute('aria-hidden', 'true');
+    ultimoFoco?.focus?.({ preventScroll: true });
+  }
+  $('#egg-fechar').addEventListener('click', fechar);
+  egg.addEventListener('click', e => { if (e.target === egg || e.target === cv) fechar(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && egg.classList.contains('on')) fechar(); });
+  return function cliqueNaLua() {
+    const b = $('#lua-btn'); b.classList.remove('pulso'); void b.offsetWidth; b.classList.add('pulso');
+    if (++cliques >= CONFIG.easterEgg.cliques) { cliques = 0; abrir(); }
+  };
+})();
+$('#lua-btn').addEventListener('click', easterEgg);
+
+/* =========================================================================
+   2. O CÉU — cálculos com astronomy-engine + mapa em canvas
+   ========================================================================= */
+// Estrelas brilhantes (AR em horas, Dec em graus, J2000, magnitude)
+const ESTRELAS = {
+  sirius:['Sírius',6.752,-16.716,-1.46], canopus:['Canopus',6.399,-52.696,-.74], rigil:['Rigil Kentaurus',14.660,-60.834,-.27],
+  arcturus:['Arcturus',14.261,19.182,-.05], vega:['Vega',18.616,38.784,.03], capella:['Capella',5.278,45.998,.08],
+  rigel:['Rigel',5.242,-8.202,.13], procyon:['Procyon',7.655,5.225,.34], achernar:['Achernar',1.629,-57.237,.46],
+  betelgeuse:['Betelgeuse',5.919,7.407,.5], hadar:['Hadar',14.064,-60.373,.61], altair:['Altair',19.846,8.868,.77],
+  acrux:['Acrux',12.443,-63.099,.77], aldebaran:['Aldebaran',4.599,16.509,.85], spica:['Spica',13.420,-11.161,.98],
+  antares:['Antares',16.490,-26.432,1.06], pollux:['Pollux',7.755,28.026,1.14], fomalhaut:['Fomalhaut',22.961,-29.622,1.16],
+  deneb:['Deneb',20.690,45.280,1.25], mimosa:['Mimosa',12.795,-59.689,1.25], regulus:['Regulus',10.139,11.967,1.35],
+  adhara:['Adhara',6.977,-28.972,1.5], castor:['Castor',7.577,31.888,1.58], shaula:['Shaula',17.560,-37.104,1.62],
+  gacrux:['Gacrux',12.519,-57.113,1.63], bellatrix:['Bellatrix',5.419,6.350,1.64], elnath:['Elnath',5.438,28.608,1.65],
+  miaplacidus:['Miaplacidus',9.220,-69.717,1.67], alnilam:['Alnilam',5.603,-1.202,1.69], alnair:['Alnair',22.137,-46.961,1.74],
+  alnitak:['Alnitak',5.679,-1.943,1.77], atria:['Atria',16.811,-69.028,1.91], peacock:['Peacock',20.427,-56.735,1.94],
+  mintaka:['Mintaka',5.533,-.299,2.23], saiph:['Saiph',5.796,-9.670,2.06], sargas:['Sargas',17.622,-42.998,1.86],
+  kausaus:['Kaus Australis',18.403,-34.385,1.85], nunki:['Nunki',18.921,-26.297,2.05], alpheratz:['Alpheratz',.140,29.091,2.06],
+  hamal:['Hamal',2.120,23.463,2.0], sheratan:['Sheratan',1.911,20.808,2.64], diphda:['Diphda',.727,-17.987,2.04],
+  mirach:['Mirach',1.162,35.621,2.05], almach:['Almach',2.065,42.330,2.1], deltaAnd:['δ And',.655,30.861,3.27],
+  scheat:['Scheat',23.063,28.083,2.42], markab:['Markab',23.079,15.205,2.49], algenib:['Algenib',.221,15.184,2.83],
+  enif:['Enif',21.736,9.875,2.38], homam:['Homam',22.691,10.831,3.4], biham:['Biham',22.170,6.198,3.5],
+  sadalsuud:['Sadalsuud',21.526,-5.571,2.87], sadalmelik:['Sadalmelik',22.096,-.320,2.94], skat:['Skat',22.911,-15.821,3.27],
+  sadachbia:['Sadachbia',22.361,-1.387,3.84], zetaAqr:['ζ Aqr',22.481,-.020,3.65], etaAqr:['η Aqr',22.589,-.118,4.02],
+  lambdaAqr:['λ Aqr',22.877,-7.580,3.74], thetaAqr:['θ Aqr',22.280,-7.783,4.16], albali:['Albali',20.795,-9.496,3.77],
+  denebAlgedi:['Deneb Algedi',21.784,-16.127,2.85], dabih:['Dabih',20.350,-14.781,3.05], algedi:['Algedi',20.300,-12.545,3.57],
+  nashira:['Nashira',21.668,-16.662,3.68], omegaCap:['ω Cap',20.864,-26.919,4.1], psiCap:['ψ Cap',20.768,-25.271,4.1], zetaCap:['ζ Cap',21.444,-22.411,3.7],
+  dschubba:['Dschubba',16.006,-22.622,2.29], acrab:['Acrab',16.091,-19.806,2.62], piSco:['π Sco',15.981,-26.114,2.89],
+  sigmaSco:['σ Sco',16.353,-25.593,2.89], tauSco:['τ Sco',16.598,-28.216,2.82], epsSco:['Larawag',16.836,-34.293,2.29],
+  muSco:['μ Sco',16.864,-38.048,3.0], zetaSco:['ζ Sco',16.910,-42.362,3.6], etaSco:['η Sco',17.203,-43.239,3.3],
+  iotaSco:['ι Sco',17.793,-40.127,3.0], kappaSco:['κ Sco',17.708,-39.030,2.4], lesath:['Lesath',17.513,-37.296,2.7],
+  kausMedia:['Kaus Media',18.350,-29.828,2.7], kausBor:['Kaus Borealis',18.466,-25.422,2.8], phiSgr:['φ Sgr',18.761,-26.991,3.2],
+  tauSgr:['τ Sgr',19.116,-27.671,3.3], ascella:['Ascella',19.044,-29.880,2.6], alnasl:['Alnasl',18.097,-30.424,3.0],
+  sadr:['Sadr',20.370,40.257,2.23], gienah:['Gienah',20.770,33.970,2.48], deltaCyg:['δ Cyg',19.750,45.131,2.87], albireo:['Albireo',19.512,27.960,3.1],
+  tarazed:['Tarazed',19.771,10.613,2.72], alshain:['Alshain',19.922,6.407,3.71], deltaAql:['δ Aql',19.425,3.115,3.36],
+  zetaAql:['ζ Aql',19.090,13.863,2.99], lambdaAql:['λ Aql',19.104,-4.882,3.43], thetaAql:['θ Aql',20.188,-.821,3.24],
+  tiaki:['Tiaki',22.711,-46.885,2.1], gammaGru:['γ Gru',21.899,-37.365,3.0], deltaCru:['δ Cru',12.252,-58.749,2.8],
+  alhena:['Alhena',6.629,16.399,1.93], mebsuta:['Mebsuta',6.732,25.131,3.0], tejat:['Tejat',6.383,22.514,2.9],
+  wasat:['Wasat',7.335,21.982,3.5], propus:['Propus',6.248,22.507,3.3], mekbuda:['Mekbuda',7.068,20.570,3.9],
+  alcyone:['Alcyone (Plêiades)',3.791,24.105,2.87], menkar:['Menkar',3.038,4.090,2.54], ankaa:['Ankaa',.438,-42.306,2.4]
+};
+const CONSTELACOES = [
+  { nome: 'Aquário ♒', destaque: true, l: [['albali','sadalsuud'],['sadalsuud','sadalmelik'],['sadalmelik','sadachbia'],['sadachbia','zetaAqr'],['zetaAqr','etaAqr'],['sadalmelik','thetaAqr'],['thetaAqr','lambdaAqr'],['lambdaAqr','skat']] },
+  { nome: 'Gêmeos ♊', destaque: true, l: [['castor','pollux'],['castor','mebsuta'],['mebsuta','tejat'],['tejat','propus'],['pollux','wasat'],['wasat','mekbuda'],['mekbuda','alhena']] },
+  { nome: 'Capricórnio', l: [['algedi','dabih'],['dabih','psiCap'],['psiCap','omegaCap'],['omegaCap','zetaCap'],['zetaCap','denebAlgedi'],['denebAlgedi','nashira'],['nashira','algedi']] },
+  { nome: 'Escorpião', l: [['acrab','dschubba'],['dschubba','piSco'],['dschubba','sigmaSco'],['sigmaSco','antares'],['antares','tauSco'],['tauSco','epsSco'],['epsSco','muSco'],['muSco','zetaSco'],['zetaSco','etaSco'],['etaSco','sargas'],['sargas','iotaSco'],['iotaSco','kappaSco'],['kappaSco','shaula'],['shaula','lesath']] },
+  { nome: 'Sagitário', l: [['alnasl','kausMedia'],['alnasl','kausaus'],['kausMedia','kausaus'],['kausMedia','kausBor'],['kausBor','phiSgr'],['kausMedia','phiSgr'],['phiSgr','ascella'],['ascella','kausaus'],['phiSgr','nunki'],['nunki','tauSgr'],['tauSgr','ascella']] },
+  { nome: 'Pégaso', l: [['markab','scheat'],['scheat','alpheratz'],['alpheratz','algenib'],['algenib','markab'],['markab','homam'],['homam','biham'],['biham','enif']] },
+  { nome: 'Andrômeda', l: [['alpheratz','deltaAnd'],['deltaAnd','mirach'],['mirach','almach']] },
+  { nome: 'Cisne', l: [['deneb','sadr'],['sadr','albireo'],['deltaCyg','sadr'],['sadr','gienah']] },
+  { nome: 'Águia', l: [['tarazed','altair'],['altair','alshain'],['altair','deltaAql'],['deltaAql','lambdaAql'],['deltaAql','zetaAql'],['alshain','thetaAql']] },
+  { nome: 'Lira', l: [], s: ['vega'] },
+  { nome: 'Peixe Austral', l: [], s: ['fomalhaut'] },
+  { nome: 'Grou', l: [['gammaGru','alnair'],['alnair','tiaki']] },
+  { nome: 'Cruzeiro do Sul', l: [['acrux','gacrux'],['mimosa','deltaCru']] },
+  { nome: 'Centauro', l: [['rigil','hadar']] },
+  { nome: 'Órion', l: [['betelgeuse','bellatrix'],['bellatrix','mintaka'],['betelgeuse','alnitak'],['mintaka','alnilam'],['alnilam','alnitak'],['alnitak','saiph'],['mintaka','rigel']] },
+  { nome: 'Touro', l: [['aldebaran','elnath']], s: ['alcyone'] },
+  { nome: 'Cão Maior', l: [['sirius','adhara']] },
+  { nome: 'Áries', l: [['hamal','sheratan']] },
+  { nome: 'Carina', l: [], s: ['canopus','miaplacidus'] },
+  { nome: 'Fênix', l: [], s: ['ankaa'] },
+  { nome: 'Eridano', l: [], s: ['achernar'] },
+  { nome: 'Pavão', l: [], s: ['peacock'] },
+  { nome: 'Triângulo Austral', l: [], s: ['atria'] },
+  { nome: 'Baleia', l: [], s: ['diphda','menkar'] }
+];
+// Frases curtas para o tooltip
+const FRASES = {
+  fomalhaut: 'A estrela solitária do céu do sul — sozinha, até a gente se encontrar.',
+  sadalmelik: '“A sorte do rei”, coração de Aquário. Coisa de aquariana, né?',
+  sadalsuud: '“A sorte das sortes”, em Aquário. Foi sorte mesmo.',
+  castor: 'Uma das gêmeas de Gêmeos — par perfeito de Pollux.',
+  pollux: 'A gêmea mais brilhante de Gêmeos.',
+  antares: 'O coração vermelho do Escorpião.',
+  altair: 'Do Triângulo de Inverno do sul, junto com Vega e Deneb.',
+  vega: 'Uma das estrelas mais brilhantes do céu, baixinha no norte.',
+  deneb: 'Uma supergigante a milhares de anos-luz — e ainda assim chegou até nós.',
+  achernar: '“O fim do rio” Eridano, brilhando ao sul.',
+  sirius: 'A estrela mais brilhante do céu noturno.',
+  canopus: 'A segunda estrela mais brilhante do céu.',
+  rigil: 'O sistema estelar mais próximo do Sol que dá pra ver a olho nu.',
+  acrux: 'O pé do Cruzeiro do Sul, que guia quem se perde.',
+  aldebaran: 'O olho do Touro.',
+  shaula: 'O ferrão do Escorpião.',
+  alpheratz: 'Une Pégaso e Andrômeda, como quem une duas histórias.'
+};
+const PLANETAS = [
+  { b: 'Mercury', nome: 'Mercúrio', cor: '#d9d2c2', frase: 'O regente de Gêmeos — mensageiro das conversas infinitas.' },
+  { b: 'Venus', nome: 'Vênus', cor: '#fff4d6', frase: 'O planeta do amor, a “estrela d’alva” e “estrela da tarde”.' },
+  { b: 'Mars', nome: 'Marte', cor: '#ff8a65', frase: 'O planeta vermelho, pura coragem.' },
+  { b: 'Jupiter', nome: 'Júpiter', cor: '#f3d9a4', frase: 'O gigante da sorte e da expansão.' },
+  { b: 'Saturn', nome: 'Saturno', cor: '#e8d18f', frase: 'Regente tradicional de Aquário — o que é sério e dura.' },
+  { b: 'Uranus', nome: 'Urano', cor: '#a8e6f0', frase: 'Regente moderno de Aquário (fraquinho, difícil a olho nu).', fraco: true }
+];
+
+(function ceu() {
+  const msgErro = txt => {
+    $('#i-planetas').innerHTML = `<li class="erro-astro">${txt}</li>`;
+  };
+  if (typeof Astronomy === 'undefined') {
+    msgErro('Não foi possível carregar a biblioteca astronomy-engine (verifique a conexão). Os dados do céu não serão exibidos.');
+    return;
+  }
+  const A = Astronomy, B = A.Body;
+  const obs = new A.Observer(CONFIG.ceu.lat, CONFIG.ceu.lon, CONFIG.ceu.alturaM);
+  const momento = new Date(CONFIG.ceu.momento);
+  const dia = new Date('2026-08-16T00:00:00-03:00');
+  const t2d = t => t ? t.date : null;
+
+  // Altitude/azimute de um corpo do Sistema Solar
+  function horizCorpo(body, date) {
+    const eq = A.Equator(body, date, obs, true, true);
+    return A.Horizon(date, obs, eq.ra, eq.dec, 'normal');
+  }
+
+  /* ---------- Cards de dados ---------- */
+  try {
+    $('#i-nascer').textContent = hora(t2d(A.SearchRiseSet(B.Sun, obs, +1, dia, 1)));
+    $('#i-por').textContent = hora(t2d(A.SearchRiseSet(B.Sun, obs, -1, dia, 1)));
+    const ln = t2d(A.SearchRiseSet(B.Moon, obs, +1, dia, 1));
+    const lp = t2d(A.SearchRiseSet(B.Moon, obs, -1, dia, 1));
+    $('#i-lua-nasce').textContent = ln ? hora(ln) : 'não nasce';
+    $('#i-lua-poe').textContent = lp ? hora(lp) : 'não se põe';
+
+    const auroraAstro = t2d(A.SearchAltitude(B.Sun, obs, +1, dia, 1, -18));
+    const auroraCivil = t2d(A.SearchAltitude(B.Sun, obs, +1, dia, 1, -6));
+    const crepCivil = t2d(A.SearchAltitude(B.Sun, obs, -1, dia, 1, -6));
+    const crepAstro = t2d(A.SearchAltitude(B.Sun, obs, -1, dia, 1, -18));
+    $('#i-crep').innerHTML =
+      `Manhã: céu começa a clarear às <b>${hora(auroraAstro)}</b> (astronômico) e o crepúsculo civil começa às <b>${hora(auroraCivil)}</b>.<br>` +
+      `Noite: crepúsculo civil termina às <b>${hora(crepCivil)}</b> e a noite escura (astronômica) começa às <b>${hora(crepAstro)}</b>.`;
+
+    // Fase da Lua no momento do mapa
+    const ang = A.MoonPhase(momento);
+    const frac = A.Illumination(B.Moon, momento).phase_fraction;
+    const crescendo = ang < 180;
+    $('#i-fase').textContent = nomeFase(ang);
+    const novaLua = t2d(A.SearchMoonPhase(0, new Date('2026-08-01T00:00:00Z'), 30));
+    const idade = novaLua ? (momento - novaLua) / 864e5 : null;
+    $('#i-fase-det').textContent = `${(frac * 100).toFixed(1).replace('.', ',')}% iluminada` +
+      (idade != null ? ` · ${idade.toFixed(1).replace('.', ',')} dias após a Lua Nova` : '');
+    const svg = $('#lua-svg');
+    const esp = ladoClaroEsquerda(crescendo) ? ' scale(-1,1)' : '';
+    svg.innerHTML = `<defs><radialGradient id="lg" cx="40%" cy="35%"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f1dfae"/></radialGradient></defs>
+      <circle cx="36" cy="36" r="30" fill="#2a2556" stroke="rgba(255,255,255,.15)"/>
+      <path d="${caminhoLua(30, frac)}" transform="translate(36 36)${esp}" fill="url(#lg)"/>`;
+    if (novaLua) {
+      $('#c-lua').textContent = `A Lua Nova aconteceu em ${fmtDataHora.format(novaLua).replace(',', ' às')}. Na nossa noite ela estava ${nomeFase(ang).toLowerCase().replace('lua ', '')}, com ${Math.round(frac * 100)}% iluminada — como um começo.`;
+    }
+
+    // Eclipse de 12/08 (confirmado pelo cálculo da biblioteca)
+    const ecl = A.SearchGlobalSolarEclipse(new Date('2026-08-01T00:00:00Z'));
+    if (ecl && ecl.peak) {
+      const tipos = { total: 'total', annular: 'anular', partial: 'parcial', hybrid: 'híbrido' };
+      const dataUTC = ecl.peak.date.toISOString();
+      $('#c-eclipse').textContent = `Em ${dataUTC.slice(8, 10)}/${dataUTC.slice(5, 7)}/2026 houve um eclipse solar ${tipos[ecl.kind] || ecl.kind} (máximo às ${dataUTC.slice(11, 16)} UTC), visível na Europa — quatro dias antes do nosso começo.`;
+    }
+
+    // Signo do Sol no dia (longitude eclíptica calculada)
+    const elon = A.SunPosition(new Date('2026-08-16T12:00:00-03:00')).elon;
+    const SIGNOS = ['Áries','Touro','Gêmeos','Câncer','Leão','Virgem','Libra','Escorpião','Sagitário','Capricórnio','Aquário','Peixes'];
+    const grau = elon % 30;
+    $('#sol-leao').textContent = `Calculado: ao meio-dia de 16/08/2026 o Sol estava a ${grau.toFixed(1).replace('.', ',')}° de ${SIGNOS[Math.floor(elon / 30)]} (longitude eclíptica ${elon.toFixed(1).replace('.', ',')}°).`;
+
+    // Planetas visíveis entre o pôr do Sol de 15/08 e o nascer de 16/08
+    const ini = t2d(A.SearchRiseSet(B.Sun, obs, -1, new Date('2026-08-15T00:00:00-03:00'), 1));
+    const fim = t2d(A.SearchRiseSet(B.Sun, obs, +1, dia, 1));
+    const lis = [];
+    PLANETAS.filter(p => !p.fraco).forEach(p => {
+      let primeiro = null, ultimo = null, maxAlt = -90;
+      for (let t = ini.getTime(); t <= fim.getTime(); t += 10 * 60e3) {
+        const d = new Date(t);
+        if (horizCorpo(B.Sun, d).altitude > -6) continue;      // ainda claro
+        const alt = horizCorpo(B[p.b], d).altitude;
+        if (alt > 5) { primeiro ??= d; ultimo = d; maxAlt = Math.max(maxAlt, alt); }
+      }
+      if (primeiro) lis.push(`<li><i style="background:${p.cor};box-shadow:0 0 8px ${p.cor}"></i><span><b>${p.nome}</b> — de ${hora(primeiro)} a ${hora(ultimo)} · altura máx. ${Math.round(maxAlt)}°</span></li>`);
+    });
+    $('#i-planetas').innerHTML = lis.length ? lis.join('') : '<li class="suave">Nenhum planeta brilhante acima do horizonte com o céu escuro.</li>';
+  } catch (err) {
+    console.error(err);
+    msgErro('Ocorreu um erro ao calcular os dados astronômicos.');
+  }
+
+  /* ---------- Mapa do céu ---------- */
+  const cv = $('#mapa-ceu'), ctx = cv.getContext('2d'), tip = $('#tooltip');
+  const slider = $('#hora'), saida = $('#hora-out');
+  const base = new Date(CONFIG.ceu.inicioSlider);
+  let tam, R, cx, cy, alvos = [];
+
+  function dimensionar() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    tam = cv.parentElement.clientWidth;
+    cv.width = tam * dpr; cv.height = tam * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    R = tam / 2 - 22; cx = cy = tam / 2;
+  }
+  // Projeção azimutal equidistante: zênite no centro, N no topo, L à esquerda
+  function proj(alt, az) {
+    const r = R * (90 - alt) / 90, a = az * Math.PI / 180;
+    return { x: cx - r * Math.sin(a), y: cy - r * Math.cos(a) };
+  }
+  // Estrelas em coordenadas J2000 (a precessão desde 2000 é de ~0,3°, imperceptível no mapa)
+  const horizEstrela = (ra, dec, d) => A.Horizon(d, obs, ra, dec, 'normal');
+
+  function desenhar() {
+    const data = new Date(base.getTime() + slider.value * 60e3);
+    saida.textContent = fmtDataHora.format(data).replace(',', ' ·').replace(/(\d\d\/\d\d) · (\d\d:\d\d)/, '$2 · $1');
+    alvos = [];
+    ctx.clearRect(0, 0, tam, tam);
+
+    // céu (cor depende da altura do Sol: crepúsculo deixa o céu mais claro)
+    const altSol = horizCorpo(B.Sun, data).altitude;
+    const claro = Math.max(0, Math.min(1, (altSol + 18) / 18));
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+    g.addColorStop(0, `rgb(${12 + 30 * claro},${14 + 40 * claro},${44 + 70 * claro})`);
+    g.addColorStop(1, `rgb(${30 + 60 * claro},${22 + 50 * claro},${70 + 70 * claro})`);
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fillStyle = g; ctx.fill();
+    ctx.clip();
+
+    // grade de altitude (30° e 60°)
+    ctx.strokeStyle = 'rgba(255,255,255,.06)'; ctx.lineWidth = 1;
+    [30, 60].forEach(a => { ctx.beginPath(); ctx.arc(cx, cy, R * (90 - a) / 90, 0, 6.283); ctx.stroke(); });
+
+    // eclíptica (caminho aparente do Sol e dos planetas)
+    const eps = 23.4393 * Math.PI / 180;
+    ctx.setLineDash([4, 6]); ctx.strokeStyle = 'rgba(246,211,101,.35)'; ctx.beginPath();
+    let caneta = false;
+    for (let l = 0; l <= 360; l += 3) {
+      const L = l * Math.PI / 180;
+      const ra = ((Math.atan2(Math.sin(L) * Math.cos(eps), Math.cos(L)) * 12 / Math.PI) + 24) % 24;
+      const dec = Math.asin(Math.sin(L) * Math.sin(eps)) * 180 / Math.PI;
+      const h = horizEstrela(ra, dec, data);
+      if (h.altitude < -5) { caneta = false; continue; }
+      const p = proj(h.altitude, h.azimuth);
+      caneta ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); caneta = true;
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+
+    // posições das estrelas
+    const pos = {};
+    for (const [k, [nome, ra, dec, mag]] of Object.entries(ESTRELAS)) {
+      const h = horizEstrela(ra, dec, data);
+      pos[k] = { ...proj(h.altitude, h.azimuth), alt: h.altitude, nome, mag };
+    }
+
+    // linhas e nomes das constelações
+    ctx.font = '600 11px Inter, sans-serif'; ctx.textAlign = 'center';
+    for (const c of CONSTELACOES) {
+      ctx.strokeStyle = c.destaque ? 'rgba(245,169,198,.55)' : 'rgba(183,148,246,.32)';
+      ctx.lineWidth = c.destaque ? 1.4 : 1;
+      const usados = new Set(c.s || []);
+      for (const [a, b] of c.l) {
+        usados.add(a); usados.add(b);
+        if (pos[a].alt < -2 && pos[b].alt < -2) continue;
+        ctx.beginPath(); ctx.moveTo(pos[a].x, pos[a].y); ctx.lineTo(pos[b].x, pos[b].y); ctx.stroke();
+      }
+      const vis = [...usados].map(k => pos[k]).filter(p => p.alt > 3);
+      if (vis.length) {
+        const mx = vis.reduce((s, p) => s + p.x, 0) / vis.length;
+        const my = vis.reduce((s, p) => s + p.y, 0) / vis.length;
+        ctx.fillStyle = c.destaque ? 'rgba(245,169,198,.95)' : 'rgba(183,148,246,.75)';
+        ctx.fillText(c.nome.toUpperCase(), mx, my + (vis.length === 1 ? 18 : -10));
+      }
+    }
+
+    // estrelas
+    for (const [k, p] of Object.entries(pos)) {
+      if (p.alt < 0) continue;
+      const r = Math.max(.7, 3.4 - .62 * p.mag);
+      if (p.mag < 1) {
+        const halo = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 4);
+        halo.addColorStop(0, 'rgba(255,246,220,.35)'); halo.addColorStop(1, 'rgba(255,246,220,0)');
+        ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(p.x, p.y, r * 4, 0, 6.283); ctx.fill();
+      }
+      ctx.fillStyle = '#fff6dc'; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.283); ctx.fill();
+      if (p.mag < 1.3) {
+        ctx.font = '400 10px Inter, sans-serif'; ctx.fillStyle = 'rgba(236,233,255,.75)'; ctx.textAlign = 'left';
+        ctx.fillText(p.nome, p.x + r + 4, p.y + 3);
+      }
+      alvos.push({ x: p.x, y: p.y, r: Math.max(7, r + 4), nome: p.nome,
+        det: `Estrela · magnitude ${p.mag.toFixed(2).replace('.', ',')} · ${Math.round(p.alt)}° de altura`,
+        frase: FRASES[k] || 'Estava lá, testemunhando o nosso começo.' });
+    }
+
+    // planetas
+    for (const pl of PLANETAS) {
+      const h = horizCorpo(B[pl.b], data);
+      if (h.altitude < 0) continue;
+      const p = proj(h.altitude, h.azimuth);
+      const r = pl.fraco ? 1.8 : 4;
+      ctx.fillStyle = pl.cor; ctx.shadowColor = pl.cor; ctx.shadowBlur = pl.fraco ? 4 : 14;
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.font = '600 11px Inter, sans-serif'; ctx.fillStyle = '#ffd7a8'; ctx.textAlign = 'left';
+      ctx.fillText(pl.nome, p.x + 8, p.y - 6);
+      alvos.push({ x: p.x, y: p.y, r: 10, nome: pl.nome, det: `Planeta · ${Math.round(h.altitude)}° de altura`, frase: pl.frase });
+    }
+
+    // Lua (com a fase calculada)
+    const hl = horizCorpo(B.Moon, data);
+    if (hl.altitude > -1) {
+      const p = proj(hl.altitude, hl.azimuth), r = 11;
+      const ang = A.MoonPhase(data), frac = A.Illumination(B.Moon, data).phase_fraction;
+      ctx.save(); ctx.translate(p.x, p.y);
+      ctx.fillStyle = '#2a2556'; ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.283); ctx.fill();
+      if (ladoClaroEsquerda(ang < 180)) ctx.scale(-1, 1);
+      ctx.fillStyle = '#fbf1d3'; ctx.shadowColor = '#f6d365'; ctx.shadowBlur = 16;
+      ctx.fill(new Path2D(caminhoLua(r, frac)));
+      ctx.restore();
+      alvos.push({ x: p.x, y: p.y, r: 16, lua: true, nome: 'Lua 🌙', det: `${nomeFase(ang)} · ${Math.round(frac * 100)}% iluminada`, frase: 'Psiu… clique nela algumas vezes.' });
+    }
+    ctx.restore();
+
+    // horizonte e pontos cardeais
+    ctx.strokeStyle = 'rgba(183,148,246,.6)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke();
+    ctx.font = '700 13px Inter, sans-serif'; ctx.fillStyle = '#f6d365'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('N', cx, cy - R - 11); ctx.fillText('S', cx, cy + R + 11);
+    ctx.fillText('L', cx - R - 11, cy); ctx.fillText('O', cx + R + 11, cy);
+    ctx.textBaseline = 'alphabetic';
+
+    // descrição acessível
+    const nomesVis = alvos.filter(a => !a.det.startsWith('Estrela')).map(a => a.nome.replace(' 🌙', '')).join(', ');
+    cv.setAttribute('aria-label', `Mapa do céu de ${CONFIG.ceu.lugar} em ${saida.textContent}. ` +
+      (nomesVis ? `Acima do horizonte: ${nomesVis}.` : '') + ` Constelações destacadas: Aquário e Gêmeos, quando visíveis.`);
+  }
+
+  // Tooltip por hover/toque
+  function achar(e) {
+    const r = cv.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    let melhor = null, dm = Infinity;
+    for (const a of alvos) {
+      const d = Math.hypot(a.x - x, a.y - y);
+      if (d < a.r && (d < dm || a.lua)) { melhor = a; dm = d; if (a.lua) break; }
+    }
+    return melhor;
+  }
+  function mostrar(a) {
+    if (!a) { tip.classList.remove('on'); cv.style.cursor = ''; return; }
+    tip.innerHTML = `<strong>${a.nome}</strong><em>${a.det}</em>${a.frase}`;
+    const x = Math.min(Math.max(a.x, 100), tam - 100);
+    tip.style.left = x + 'px'; tip.style.top = a.y + 'px';
+    tip.classList.add('on');
+  }
+  cv.addEventListener('pointermove', e => mostrar(achar(e)));
+  cv.addEventListener('pointerleave', () => mostrar(null));
+  cv.addEventListener('click', e => {
+    const a = achar(e);
+    mostrar(a);
+    if (a && a.lua) easterEgg();
+  });
+
+  slider.addEventListener('input', () => requestAnimationFrame(desenhar));
+  let tmr;
+  addEventListener('resize', () => { clearTimeout(tmr); tmr = setTimeout(() => { dimensionar(); desenhar(); }, 150); });
+  dimensionar(); desenhar();
+})();
+
+/* Ativa o scroll reveal depois de montar o conteúdo dinâmico */
+if (REDUZIR) $$('.revelar').forEach(el => el.classList.add('visivel'));
+else observarRevelar();
+</script>
+</body>
+</html>
